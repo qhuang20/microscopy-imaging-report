@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Microscope-Free Imaging — Auto-analysis Report</title>
+<style>
+  body { font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+         margin: 0; background: #0f1115; color: #e6e8eb; }
+  header { padding: 24px 32px; border-bottom: 1px solid #232830; }
+  h1 { margin: 0 0 6px; font-weight: 600; font-size: 22px; }
+  .subtitle { color: #8a93a0; font-size: 13px; }
+  .summary { display: flex; gap: 32px; padding: 18px 32px;
+              background: #161a21; border-bottom: 1px solid #232830;
+              font-size: 13px; }
+  .summary div b { color: #4a90e2; font-size: 16px; display: block; }
+  main { padding: 24px 32px; }
+  .grid { display: grid; gap: 28px; }
+  .card { background: #161a21; border: 1px solid #232830; border-radius: 8px;
+           padding: 16px 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 14px; font-weight: 500;
+              color: #e6e8eb; font-family: ui-monospace, Menlo, monospace; }
+  .stats { display: flex; gap: 18px; font-size: 12px; color: #8a93a0;
+            margin-bottom: 12px; }
+  .stats b { color: #e6e8eb; font-weight: 600; }
+  .img-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .img-pair figure { margin: 0; }
+  .img-pair img { width: 100%; border-radius: 4px; display: block;
+                   background: black; }
+  .img-pair figcaption { font-size: 11px; color: #8a93a0; margin-top: 4px;
+                          text-align: center; }
+  .chart { background: #161a21; padding: 16px; border-radius: 8px;
+            margin-bottom: 28px; border: 1px solid #232830; }
+  .chart img { width: 100%; max-width: 1100px; display: block; margin: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px;
+           margin-top: 18px; }
+  th, td { padding: 6px 10px; text-align: left;
+            border-bottom: 1px solid #232830; }
+  th { background: #1a1f27; color: #8a93a0; font-weight: 500;
+        position: sticky; top: 0; cursor: pointer; user-select: none; }
+  th:hover { color: #e6e8eb; }
+  td:nth-child(1) { font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  .table-wrap { max-height: 480px; overflow-y: auto; background: #161a21;
+                 border: 1px solid #232830; border-radius: 8px; padding: 4px 16px; }
+  h2 { font-size: 16px; font-weight: 500; margin: 32px 0 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Microscope-Free Imaging — Auto-analysis Report</h1>
+  <div class="subtitle">DAPI / Phalloidin / Mitotracker · 1104 × 1104 px · 6.94 px/μm
+                       · pipeline: median(r=1) → Otsu → label → ≥2500 px → measure ch2</div>
+</header>
+
+<div class="summary">
+  <div><b>15</b>images processed</div>
+  <div><b>37</b>nuclei detected</div>
+  <div><b>202 μm²</b>avg nuclear area</div>
+  <div><b>12.13</b>avg phalloidin (in-nucleus, 0-255)</div>
+</div>
+
+<main>
+  <div class="chart">
+    <img src="summary_chart.png" alt="histogram + scatter">
+  </div>
+
+  <h2>Per-image gallery</h2>
+  <div class="grid">
+  
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_001.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>6</b></span>
+        <span>Mean phal: <b>11.03</b></span>
+        <span>Total area: <b>975 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_001_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_001_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_002.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>2</b></span>
+        <span>Mean phal: <b>11.66</b></span>
+        <span>Total area: <b>382 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_002_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_002_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_003.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>1</b></span>
+        <span>Mean phal: <b>11.26</b></span>
+        <span>Total area: <b>328 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_003_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_003_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_004.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>1</b></span>
+        <span>Mean phal: <b>16.41</b></span>
+        <span>Total area: <b>214 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_004_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_004_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_005.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>4</b></span>
+        <span>Mean phal: <b>14.90</b></span>
+        <span>Total area: <b>514 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_005_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_005_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_006.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>2</b></span>
+        <span>Mean phal: <b>15.24</b></span>
+        <span>Total area: <b>540 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_006_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_006_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_007.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>2</b></span>
+        <span>Mean phal: <b>10.98</b></span>
+        <span>Total area: <b>364 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_007_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_007_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_008.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>2</b></span>
+        <span>Mean phal: <b>9.88</b></span>
+        <span>Total area: <b>463 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_008_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_008_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_009.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>2</b></span>
+        <span>Mean phal: <b>11.60</b></span>
+        <span>Total area: <b>317 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_009_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_009_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_010.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>2</b></span>
+        <span>Mean phal: <b>10.11</b></span>
+        <span>Total area: <b>408 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_010_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_010_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_011.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>5</b></span>
+        <span>Mean phal: <b>10.90</b></span>
+        <span>Total area: <b>943 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_011_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_011_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_012.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>2</b></span>
+        <span>Mean phal: <b>11.11</b></span>
+        <span>Total area: <b>525 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_012_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_012_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_013.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>1</b></span>
+        <span>Mean phal: <b>12.36</b></span>
+        <span>Total area: <b>646 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_013_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_013_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_014.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>2</b></span>
+        <span>Mean phal: <b>12.80</b></span>
+        <span>Total area: <b>332 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_014_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_014_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3>demo_DAPI_Phalloidin_Mitotracker_015.tif</h3>
+      <div class="stats">
+        <span>Cells: <b>3</b></span>
+        <span>Mean phal: <b>13.89</b></span>
+        <span>Total area: <b>522 μm²</b></span>
+      </div>
+      <div class="img-pair">
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_015_composite.png" loading="lazy">
+          <figcaption>Composite (DAPI/Phal/Mito)</figcaption>
+        </figure>
+        <figure>
+          <img src="demo_DAPI_Phalloidin_Mitotracker_015_overlay.png" loading="lazy">
+          <figcaption>Nuclei segmented + labeled</figcaption>
+        </figure>
+      </div>
+    </div>
+    
+  </div>
+
+  <h2>Per-cell measurements</h2>
+  <div class="table-wrap">
+  <table id="t">
+    <thead><tr>
+      <th>Source</th><th>Cell</th><th>Area (px)</th><th>Area (μm²)</th>
+      <th>Mean phal</th><th>Min</th><th>Max</th><th>IntDen</th>
+    </tr></thead>
+    <tbody>
+    <tr><td>demo_DAPI_Phalloidin_Mitotracker_001.tif</td><td>1</td><td>6382</td><td>132.6</td><td>10.56</td><td>6</td><td>23</td><td>67394</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_001.tif</td><td>2</td><td>6422</td><td>133.4</td><td>12.21</td><td>5</td><td>24</td><td>78385</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_001.tif</td><td>3</td><td>8302</td><td>172.5</td><td>10.09</td><td>5</td><td>20</td><td>83752</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_001.tif</td><td>4</td><td>6113</td><td>127.0</td><td>8.31</td><td>4</td><td>23</td><td>50776</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_001.tif</td><td>5</td><td>11388</td><td>236.6</td><td>13.03</td><td>6</td><td>28</td><td>148379</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_001.tif</td><td>6</td><td>8330</td><td>173.0</td><td>12.00</td><td>7</td><td>30</td><td>99928</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_002.tif</td><td>1</td><td>8413</td><td>174.8</td><td>12.44</td><td>7</td><td>23</td><td>104699</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_002.tif</td><td>2</td><td>9987</td><td>207.5</td><td>10.87</td><td>6</td><td>31</td><td>108571</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_003.tif</td><td>1</td><td>15807</td><td>328.4</td><td>11.26</td><td>6</td><td>27</td><td>177976</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_004.tif</td><td>1</td><td>10305</td><td>214.1</td><td>16.41</td><td>8</td><td>55</td><td>169150</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_005.tif</td><td>1</td><td>8356</td><td>173.6</td><td>10.57</td><td>6</td><td>30</td><td>88361</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_005.tif</td><td>2</td><td>4692</td><td>97.5</td><td>13.03</td><td>7</td><td>28</td><td>61147</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_005.tif</td><td>3</td><td>8017</td><td>166.5</td><td>11.34</td><td>6</td><td>27</td><td>90876</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_005.tif</td><td>4</td><td>3656</td><td>75.9</td><td>24.66</td><td>6</td><td>53</td><td>90172</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_006.tif</td><td>1</td><td>17569</td><td>365.0</td><td>13.57</td><td>6</td><td>47</td><td>238326</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_006.tif</td><td>2</td><td>8443</td><td>175.4</td><td>16.92</td><td>9</td><td>32</td><td>142883</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_007.tif</td><td>1</td><td>9357</td><td>194.4</td><td>10.16</td><td>6</td><td>28</td><td>95069</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_007.tif</td><td>2</td><td>8178</td><td>169.9</td><td>11.80</td><td>6</td><td>28</td><td>96487</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_008.tif</td><td>1</td><td>14288</td><td>296.8</td><td>9.04</td><td>5</td><td>26</td><td>129128</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_008.tif</td><td>2</td><td>7991</td><td>166.0</td><td>10.72</td><td>6</td><td>29</td><td>85640</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_009.tif</td><td>1</td><td>8153</td><td>169.4</td><td>11.04</td><td>7</td><td>38</td><td>90002</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_009.tif</td><td>2</td><td>7096</td><td>147.4</td><td>12.15</td><td>6</td><td>30</td><td>86233</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_010.tif</td><td>1</td><td>10120</td><td>210.2</td><td>8.24</td><td>5</td><td>18</td><td>83381</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_010.tif</td><td>2</td><td>9504</td><td>197.4</td><td>11.99</td><td>7</td><td>25</td><td>113926</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_011.tif</td><td>1</td><td>8317</td><td>172.8</td><td>11.14</td><td>6</td><td>32</td><td>92622</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_011.tif</td><td>2</td><td>10227</td><td>212.4</td><td>11.87</td><td>7</td><td>26</td><td>121432</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_011.tif</td><td>3</td><td>10807</td><td>224.5</td><td>12.35</td><td>6</td><td>26</td><td>133455</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_011.tif</td><td>4</td><td>8457</td><td>175.7</td><td>10.23</td><td>6</td><td>24</td><td>86549</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_011.tif</td><td>5</td><td>7577</td><td>157.4</td><td>8.91</td><td>5</td><td>23</td><td>67505</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_012.tif</td><td>1</td><td>16447</td><td>341.6</td><td>13.15</td><td>7</td><td>25</td><td>216270</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_012.tif</td><td>2</td><td>8823</td><td>183.3</td><td>9.08</td><td>6</td><td>24</td><td>80113</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_013.tif</td><td>1</td><td>31118</td><td>646.4</td><td>12.36</td><td>6</td><td>48</td><td>384573</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_014.tif</td><td>1</td><td>8059</td><td>167.4</td><td>14.44</td><td>7</td><td>30</td><td>116337</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_014.tif</td><td>2</td><td>7943</td><td>165.0</td><td>11.16</td><td>6</td><td>23</td><td>88614</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_015.tif</td><td>1</td><td>8632</td><td>179.3</td><td>17.38</td><td>9</td><td>31</td><td>150059</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_015.tif</td><td>2</td><td>9603</td><td>199.5</td><td>13.71</td><td>8</td><td>32</td><td>131692</td></tr><tr><td>demo_DAPI_Phalloidin_Mitotracker_015.tif</td><td>3</td><td>6900</td><td>143.3</td><td>10.57</td><td>7</td><td>32</td><td>72899</td></tr>
+    </tbody>
+  </table>
+  </div>
+</main>
+
+<script>
+  // simple click-to-sort
+  document.querySelectorAll('#t th').forEach((th, i) => {
+    th.addEventListener('click', () => {
+      const tbody = th.closest('table').querySelector('tbody');
+      const rows = [...tbody.querySelectorAll('tr')];
+      const asc = th.dataset.asc !== 'true';
+      rows.sort((a, b) => {
+        const av = a.children[i].textContent;
+        const bv = b.children[i].textContent;
+        const na = parseFloat(av), nb = parseFloat(bv);
+        if (!isNaN(na) && !isNaN(nb)) return asc ? na - nb : nb - na;
+        return asc ? av.localeCompare(bv) : bv.localeCompare(av);
+      });
+      th.dataset.asc = asc;
+      rows.forEach(r => tbody.appendChild(r));
+    });
+  });
+</script>
+</body>
+</html>
